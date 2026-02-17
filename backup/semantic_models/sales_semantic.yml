@@ -1,0 +1,21 @@
+semantic_models:
+  - name: sales
+    model: ref('stg_sales')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_id
+        type: foreign
+    measures:
+      - name: total_revenue
+        expr: revenue
+        agg: sum
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: country
+        type: categorical

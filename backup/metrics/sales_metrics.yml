@@ -1,0 +1,7 @@
+metrics:
+  - name: total_revenue
+    label: "Total Revenue"
+    type: simple
+    type_params:
+      measure: total_revenue
+    description: "Sum of all sales revenue"
